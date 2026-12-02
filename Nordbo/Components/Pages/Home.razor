@@ -8,15 +8,22 @@
 <h2>Log ind med dit brugernavn og Adgangskode</h2>
 <h4>Kontakt Viceværten hvis du ikke kan huske dine loginoplysninger</h4>
 
-<EditForm Model=@user>
+<EditForm Model="user" FormName="login" OnInvalidSubmit="HandleLogin">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="text-danger"/>
     <label>Brugernavn</label>
-    <div>
-        <InputText @bind-Value="@user.username"></InputText>
+    <div class="mb-3">
+        <InputText id="username" class="form-control" autocomplete="username" @bind-Value="user.Username"></InputText>
     </div>
     <label>Password</label>
-    <div>
-        <InputText @bind-Value="@user.password"></InputText>
+    <div class="mb-3">
+        <InputText id="password" type="password" class="form-control" autocomplete="current-password" @bind-Value="@user.Password"></InputText>
+        <ValidationMessage For="() => user.Password" class="text-danger" />
     </div>
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class = "alert alert-danger">@errorMessage</div>
+    }
     <input type="submit" value="Submit" class="btn btn-primary"/>
 </EditForm>
 
@@ -24,5 +31,12 @@
 
 @code
 {
-    User user = new User();
+    [SupplyParameterFromForm] private User user { get; set; } = new();
+
+    private string? errorMessage;
+
+    private void HandleLogin()
+    {
+        
+    }
 }
