@@ -1,7 +1,28 @@
 ﻿@page "/"
+@using Nordbo.Components.Models
 
-<PageTitle>Home</PageTitle>
+<PageTitle>NordBo</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>Velkommen</h1>
 
-Welcome to your new app.
+<h2>Log ind med dit brugernavn og Adgangskode</h2>
+<h4>Kontakt Viceværten hvis du ikke kan huske dine loginoplysninger</h4>
+
+<EditForm Model=@user>
+    <label>Brugernavn</label>
+    <div>
+        <InputText @bind-Value="@user.username"></InputText>
+    </div>
+    <label>Password</label>
+    <div>
+        <InputText @bind-Value="@user.password"></InputText>
+    </div>
+    <input type="submit" value="Submit" class="btn btn-primary"/>
+</EditForm>
+
+
+
+@code
+{
+    User user = new User();
+}
