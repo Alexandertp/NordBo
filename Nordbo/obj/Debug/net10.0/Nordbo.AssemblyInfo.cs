@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e820041f7c9998f827a5a3847754a70c688de55a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
