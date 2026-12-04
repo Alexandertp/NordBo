@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "i24OdZLgJNI=",
+  "dgSpecHash": "3uxPtnfkJqE=",
   "success": true,
   "projectFilePath": "/home/sandertp/RiderProjects/Nordbo/Nordbo/Nordbo.csproj",
   "expectedPackageFiles": [
-    "/home/sandertp/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.5/microsoft.aspnetcore.app.internal.assets.10.0.5.nupkg.sha512"
+    "/home/sandertp/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.15/microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512",
+    "/home/sandertp/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "/home/sandertp/.nuget/packages/microsoft.extensions.logging.abstractions/11.0.0/microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "/home/sandertp/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/home/sandertp/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
   ],
   "logs": []
 }

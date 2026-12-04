@@ -1,4 +1,7 @@
+using Nordbo;
 using Nordbo.Components;
+using Npgsql;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,8 +9,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-var app = builder.Build();
+var connectionString = builder.Configuration.GetConnectionString("Default")?? throw new InvalidOperationException("Connection string 'Default' not found");
 
+builder.Services.AddSingleton(NpgsqlDataSource.Create(connectionString));
+builder.Services.AddSingleton<UserRepo>();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+var app = builder.Build();
+app.UseSession();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

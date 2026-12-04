@@ -4,6 +4,7 @@ namespace Nordbo.Components.Models;
 
 public class User
 {
+    
     [Required(ErrorMessage = "Indtast dit brugernavn")]
     public string Username { get; set; } = "";
 

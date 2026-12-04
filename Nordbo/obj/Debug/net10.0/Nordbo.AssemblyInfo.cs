@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("40cb2c0d-672a-4264-b54c-7536523dbb46")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e820041f7c9998f827a5a3847754a70c688de55a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f55b286743763d75d3060f3aa4fc00a282ec031")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nordbo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

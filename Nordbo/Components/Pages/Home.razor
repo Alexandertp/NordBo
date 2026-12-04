@@ -1,5 +1,8 @@
 ﻿@page "/"
 @using Nordbo.Components.Models
+@using Npgsql
+@inject UserRepo UserRepo
+@inject NavigationManager Navigation
 
 <PageTitle>NordBo</PageTitle>
 
@@ -8,7 +11,7 @@
 <h2>Log ind med dit brugernavn og Adgangskode</h2>
 <h4>Kontakt Viceværten hvis du ikke kan huske dine loginoplysninger</h4>
 
-<EditForm Model="user" FormName="login" OnInvalidSubmit="HandleLogin">
+<EditForm Model="user" FormName="login" OnValidSubmit="HandleLogin">
     <DataAnnotationsValidator />
     <ValidationSummary class="text-danger"/>
     <label>Brugernavn</label>
@@ -32,11 +35,35 @@
 @code
 {
     [SupplyParameterFromForm] private User user { get; set; } = new();
-
+    private readonly PasswordHasher<UserEntity> hasher = new();
+    
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+    
     private string? errorMessage;
 
-    private void HandleLogin()
+    private async Task HandleLogin()
     {
+        var stored = await UserRepo.GetUserByUserNameAsync(user.Username);
+        if (stored == null)
+        {
+            errorMessage = "Forkert brugernavn eller adgangskode";
+            return;
+        }
         
+        var result = hasher.VerifyHashedPassword(stored, stored.PasswordHash, user.Password);
+
+        if (result == PasswordVerificationResult.Failed)
+        {
+            errorMessage = "Forkert brugernavn eller adgangskode";
+            return;
+        }
+        else if (result == PasswordVerificationResult.Success)
+        {
+            HttpContext.Session.SetString("username", stored.Username);
+            HttpContext.Session.SetInt32("userId", stored.Id);
+            
+            Navigation.NavigateTo("/dashboard");
+        }
     }
 }
